@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Form Example</h2>
+
+    <form id="form">
+
+        <input type="text" id="name" placeholder="Enter name">
+
+        <input type="text" id="password" placeholder="password">
+
+        <button type="submit">Submit</button>
+
+    </form>
+</body>
+<script>
+    const password = document.querySelector("#password")
+    const form = document.querySelector("#form")
+    form.addEventListener("submit", function (event) {
+        event.preventDefault()
+        const val = password.value
+        
+        const hasCapital = /[A-Z]/.test(val)
+        
+        if (!hasCapital) {
+            alert("Password must contain at least one capital letter")
+        }
+
+        if (password.value.length < 8 || password.value.length > 10) {
+            alert("password msut be 8 minimum length ")
+        }
+        console.log(document.querySelector('#name').value);
+        console.log(password.value);
+    })
+</script>
+
+</html>
